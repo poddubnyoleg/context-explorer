@@ -1,0 +1,10 @@
+# Generated graphs embed the text of the files they visualize — never commit them.
+*.html
+context-graph.html
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
