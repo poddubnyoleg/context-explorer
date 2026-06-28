@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 856" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif">
-<rect x="0" y="0" width="1240" height="856" rx="0" fill="#0c0f17" fill-opacity="1.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 884" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="1240" height="884" rx="0" fill="#0c0f17" fill-opacity="1.0"/>
 <text x="40" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff" text-anchor="start">What Claude Code loads at agent launch</text>
 <text x="40" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#8b97b3" text-anchor="start">The initial context assembled before the agent reads any code — grouped by level (where it comes from) and load type (how it enters context).</text>
 <text x="40" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#8b97b3" text-anchor="start" letter-spacing="0.6">LOAD TYPE</text>
@@ -114,4 +114,6 @@
 <text x="62" y="778" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#8b97b3" text-anchor="start">CLAUDE.md from every level is concatenated into context; @imports are expanded inline, recursively (up to 5 hops).</text>
 <circle cx="48" cy="800" r="4" fill="#67e8f9"/>
 <text x="62" y="804" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#8b97b3" text-anchor="start">Skills, subagents and slash commands contribute only their name + description at launch — the full body loads when invoked.</text>
+<circle cx="48" cy="826" r="4" fill="#f59e0b"/>
+<text x="62" y="830" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#8b97b3" text-anchor="start">MCP servers may be project-, user-, or enterprise-scoped; wherever they are defined, their tool schemas are injected at launch.</text>
 </svg>
