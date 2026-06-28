@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 856" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="1240" height="856" rx="0" fill="#0c0f17" fill-opacity="1.0"/>
+<text x="40" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff" text-anchor="start">What Claude Code loads at agent launch</text>
+<text x="40" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#8b97b3" text-anchor="start">The initial context assembled before the agent reads any code — grouped by level (where it comes from) and load type (how it enters context).</text>
+<text x="40" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#8b97b3" text-anchor="start" letter-spacing="0.6">LOAD TYPE</text>
+<circle cx="128" cy="100" r="5" fill="#5be39b"/>
+<text x="140" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#cdd7ee" text-anchor="start">full content</text>
+<circle cx="253.2" cy="100" r="5" fill="#67e8f9"/>
+<text x="265.2" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#cdd7ee" text-anchor="start">name + description</text>
+<circle cx="418.0" cy="100" r="5" fill="#ffd166"/>
+<text x="430.0" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#cdd7ee" text-anchor="start">config</text>
+<circle cx="503.6" cy="100" r="5" fill="#f59e0b"/>
+<text x="515.6" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#cdd7ee" text-anchor="start">MCP tool schemas</text>
+<circle cx="655.2" cy="100" r="5" fill="#7a849c"/>
+<text x="667.2" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#cdd7ee" text-anchor="start">on demand — not at launch</text>
+<line x1="40" y1="122" x2="1200" y2="122" stroke="#273046" stroke-width="1"/>
+<rect x="40" y="140" width="1160" height="58" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="56" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#cdd7ee" text-anchor="start">①  Harness / system — assembled first, every session</text>
+<rect x="56" y="174" width="112" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="112.0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">System prompt</text>
+<rect x="178" y="174" width="158" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="257.0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Built-in tool definitions</text>
+<rect x="346" y="174" width="182" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="437.0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Environment: cwd · OS · date</text>
+<rect x="538" y="174" width="84" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="580.0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Git status</text>
+<rect x="40" y="210" width="1160" height="34" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="60" cy="227" r="5" fill="#ffd166"/>
+<text x="74" y="231" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#cdd7ee" text-anchor="start">②  Enterprise / managed settings  (managed-settings.json, if deployed)  —  configuration; overrides every level below</text>
+<rect x="40" y="262" width="370" height="46" rx="10" fill="#f472b6" fill-opacity="0.14" stroke="#f472b6" stroke-width="1" stroke-opacity="0.65"/>
+<circle cx="58" cy="285" r="6" fill="#f472b6"/>
+<text x="74" y="283" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#f472b6" text-anchor="start">User-global</text>
+<text x="74" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">~/.claude/</text>
+<rect x="40" y="314" width="370" height="242" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="62" cy="344" r="5" fill="#5be39b"/>
+<text x="78" y="341" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">CLAUDE.md</text>
+<text x="78" y="357" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">full content</text>
+<line x1="54" y1="367" x2="396" y2="367" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="62" cy="390" r="5" fill="#67e8f9"/>
+<text x="78" y="387" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">skills/*/SKILL.md</text>
+<text x="78" y="403" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">name + description</text>
+<line x1="54" y1="413" x2="396" y2="413" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="62" cy="436" r="5" fill="#67e8f9"/>
+<text x="78" y="433" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">agents/*.md</text>
+<text x="78" y="449" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">name + description</text>
+<line x1="54" y1="459" x2="396" y2="459" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="62" cy="482" r="5" fill="#67e8f9"/>
+<text x="78" y="479" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">commands/**/*.md</text>
+<text x="78" y="495" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">name + description</text>
+<line x1="54" y1="505" x2="396" y2="505" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="62" cy="528" r="5" fill="#ffd166"/>
+<text x="78" y="525" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">settings.json</text>
+<text x="78" y="541" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">hooks · permissions · env · model</text>
+<rect x="435" y="262" width="370" height="46" rx="10" fill="#5b9dff" fill-opacity="0.14" stroke="#5b9dff" stroke-width="1" stroke-opacity="0.65"/>
+<circle cx="453" cy="285" r="6" fill="#5b9dff"/>
+<text x="469" y="283" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#5b9dff" text-anchor="start">Project</text>
+<text x="469" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">&lt;repo&gt;/  and  &lt;repo&gt;/.claude/</text>
+<rect x="435" y="314" width="370" height="334" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="457" cy="344" r="5" fill="#5be39b"/>
+<text x="473" y="341" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">CLAUDE.md · AGENTS.md</text>
+<text x="473" y="357" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">full content — incl. @imports (recursive, ≤5 hops)</text>
+<line x1="449" y1="367" x2="791" y2="367" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="457" cy="390" r="5" fill="#5be39b"/>
+<text x="473" y="387" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">CLAUDE.local.md</text>
+<text x="473" y="403" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">full content (if present)</text>
+<line x1="449" y1="413" x2="791" y2="413" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="457" cy="436" r="5" fill="#67e8f9"/>
+<text x="473" y="433" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">.claude/skills/*/SKILL.md</text>
+<text x="473" y="449" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">name + description</text>
+<line x1="449" y1="459" x2="791" y2="459" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="457" cy="482" r="5" fill="#67e8f9"/>
+<text x="473" y="479" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">.claude/agents/*.md</text>
+<text x="473" y="495" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">name + description</text>
+<line x1="449" y1="505" x2="791" y2="505" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="457" cy="528" r="5" fill="#67e8f9"/>
+<text x="473" y="525" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">.claude/commands/**/*.md</text>
+<text x="473" y="541" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">name + description</text>
+<line x1="449" y1="551" x2="791" y2="551" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="457" cy="574" r="5" fill="#ffd166"/>
+<text x="473" y="571" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">.claude/settings.json + settings.local.json</text>
+<text x="473" y="587" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">hooks · permissions · env · model</text>
+<line x1="449" y1="597" x2="791" y2="597" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="457" cy="620" r="5" fill="#f59e0b"/>
+<text x="473" y="617" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">.mcp.json</text>
+<text x="473" y="633" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">MCP servers → tool schemas injected</text>
+<rect x="830" y="262" width="370" height="46" rx="10" fill="#4fd1c5" fill-opacity="0.14" stroke="#4fd1c5" stroke-width="1" stroke-opacity="0.65"/>
+<circle cx="848" cy="285" r="6" fill="#4fd1c5"/>
+<text x="864" y="283" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#4fd1c5" text-anchor="start">Auto-memory</text>
+<text x="864" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">~/.claude/projects/&lt;project&gt;/memory/</text>
+<rect x="830" y="314" width="370" height="104" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="852" cy="344" r="5" fill="#5be39b"/>
+<text x="868" y="341" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e8edf7" text-anchor="start">MEMORY.md</text>
+<text x="868" y="357" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">full content — the memory index</text>
+<line x1="844" y1="367" x2="1186" y2="367" stroke="#273046" stroke-width="1" stroke-opacity="0.6"/>
+<circle cx="852" cy="390" r="5" fill="#7a849c"/>
+<text x="868" y="387" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#8b97b3" text-anchor="start">&lt;fact files&gt;.md</text>
+<text x="868" y="403" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#8b97b3" text-anchor="start">recalled on demand — not at launch</text>
+<rect x="40" y="662" width="1160" height="64" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<circle cx="60" cy="686" r="5" fill="#7a849c"/>
+<text x="74" y="690" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#cdd7ee" text-anchor="start">③  Loaded on demand — NOT part of the launch context</text>
+<rect x="60" y="702" width="92" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="106.0" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Skill bodies</text>
+<rect x="162" y="702" width="116" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="220.0" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Subagent bodies</text>
+<rect x="288" y="702" width="128" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="352.0" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Memory fact files</text>
+<rect x="426" y="702" width="244" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="548.0" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Project &amp; context files (grep / read)</text>
+<rect x="680" y="702" width="262" height="20" rx="10" fill="#141926" fill-opacity="1.0" stroke="#273046" stroke-width="1" stroke-opacity="1.0"/>
+<text x="811.0" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="500" fill="#cdd7ee" text-anchor="middle">Nested CLAUDE.md (on entering a subtree)</text>
+<circle cx="48" cy="748" r="4" fill="#ffd166"/>
+<text x="62" y="752" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#8b97b3" text-anchor="start">Settings precedence (high → low):  enterprise managed  ›  CLI flags  ›  project local  ›  project shared  ›  user global</text>
+<circle cx="48" cy="774" r="4" fill="#5be39b"/>
+<text x="62" y="778" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#8b97b3" text-anchor="start">CLAUDE.md from every level is concatenated into context; @imports are expanded inline, recursively (up to 5 hops).</text>
+<circle cx="48" cy="800" r="4" fill="#67e8f9"/>
+<text x="62" y="804" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#8b97b3" text-anchor="start">Skills, subagents and slash commands contribute only their name + description at launch — the full body loads when invoked.</text>
+</svg>

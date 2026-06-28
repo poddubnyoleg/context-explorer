@@ -12,6 +12,12 @@ HTML graph you can open offline.
 It answers a question that's otherwise invisible: *given this repo, what does the model see
 before it reads a single line of code, and where did each piece come from?*
 
+![What Claude Code loads at agent launch](launch-context.svg)
+
+*[`launch-context.svg`](launch-context.svg) — the specification of what's injected at agent
+launch, by level and load type (this is the static model; the tool renders the live graph for a
+specific project).*
+
 ## Why
 
 Claude Code assembles its launch context from several **levels** — your user-global `~/.claude`,
