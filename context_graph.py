@@ -116,7 +116,8 @@ def discover(folder, include_global=True):
     per-level anchors."""
     P = os.path.abspath(folder)
     HOME = os.path.expanduser("~/.claude")
-    nodes, alias, raw_texts, seen = {}, {}, {}, set()
+    nodes, alias, raw_texts = {}, {}, {}
+    real_to_nid, nid_to_real = {}, {}
 
     def rel(p, base):
         return os.path.relpath(p, base).replace(os.sep, "/")
@@ -128,9 +129,10 @@ def discover(folder, include_global=True):
 
     def add_file(real, disp, scope, load):
         real = os.path.abspath(real)
-        if real in seen or not os.path.isfile(real):
-            return
-        seen.add(real)
+        if not os.path.isfile(real):
+            return None
+        if real in real_to_nid:
+            return real_to_nid[real]          # already a node — hand back its id (for import edges)
         raw = read_text(real)
         fm, body = parse_frontmatter(raw)
         b = os.path.basename(disp)
@@ -164,6 +166,7 @@ def discover(folder, include_global=True):
             "fm_type": fm.get("type", ""), "is_root": False,
         }
         raw_texts[nid] = raw
+        real_to_nid[real] = nid; nid_to_real[nid] = real
         add_alias(nid, nid); add_alias(slug, nid)
         if fm.get("name"):
             add_alias(fm["name"], nid)
@@ -217,6 +220,38 @@ def discover(folder, include_global=True):
                 load = "full" if os.path.basename(p) == "MEMORY.md" else "lazy"
                 add_file(p, "auto-memory/" + base, "auto-memory", load)
 
+    # ---- @import chains (Claude Code @path imports are pulled into context at launch, recursively) ----
+    import_edges = []
+    IMPORT_RE = re.compile(r"(?:^|\s)@([~./A-Za-z0-9_\-][^\s]*\.(?:md|txt|csv|json))")
+    def _imp_disp_scope(real):
+        if real.startswith(P + os.sep):
+            return os.path.relpath(real, P).replace(os.sep, "/"), "project"
+        claude = os.path.expanduser("~/.claude")
+        if real.startswith(claude + os.sep):
+            return "~/" + os.path.relpath(real, os.path.expanduser("~")).replace(os.sep, "/"), "user"
+        return real, "project"
+    def _expand(nid, depth):
+        if depth > 5:
+            return
+        base = os.path.dirname(nid_to_real.get(nid, ""))
+        for m in IMPORT_RE.finditer(raw_texts.get(nid, "")):
+            p = m.group(1)
+            cands = ([os.path.expanduser(p)] if p.startswith("~")
+                     else [p] if os.path.isabs(p)
+                     else [os.path.join(base, p), os.path.join(P, p)])
+            target = next((os.path.abspath(c) for c in cands if os.path.isfile(c)), None)
+            if not target:
+                continue
+            fresh = target not in real_to_nid
+            d, sc = _imp_disp_scope(target)
+            tnid = add_file(target, d, sc, "full")
+            if tnid:
+                import_edges.append((nid, tnid))
+                if fresh:
+                    _expand(tnid, depth + 1)
+    for _nid in [k for k, v in nodes.items() if v["load"] == "full"]:
+        _expand(_nid, 0)
+
     # ---- synthetic per-level anchors ----
     scopes_present = []
     for sc in ("user", "project", "auto-memory"):
@@ -236,7 +271,7 @@ def discover(folder, include_global=True):
             "group": "session", "slug": sc, "scope": sc, "load": "root",
             "bytes": 0, "content": "", "truncated": False, "fm_type": "", "is_root": True,
         }
-    return nodes, roots, alias, raw_texts, P, scopes_present
+    return nodes, roots, alias, raw_texts, P, scopes_present, import_edges
 
 # ---------------------------------------------------------------------------
 # graph build
@@ -246,7 +281,7 @@ MDLINK = re.compile(r"\]\(([^)\s]+\.(?:md|txt|csv))\)")
 PATHRE = re.compile(r"(?:context|memory|\.claude/agents|\.claude/skills|\.claude/commands|scripts)/[A-Za-z0-9_./-]+\.(?:md|txt|csv)")
 
 def build(folder, include_global=True):
-    nodes, roots, alias, raw_texts, P, scopes = discover(folder, include_global)
+    nodes, roots, alias, raw_texts, P, scopes, import_edges = discover(folder, include_global)
 
     def resolve(ref, src_id):
         ref = ref.strip().strip("`")
@@ -278,6 +313,9 @@ def build(folder, include_global=True):
     for nid, n in nodes.items():
         if n["load"] in ("full", "meta", "config"):
             add_edge(f"({n['scope']})", nid, "load")
+    # @import chains: importing file -> imported file (also launch-loaded)
+    for s, d in import_edges:
+        add_edge(s, d, "load")
 
     # reference edges: textual cross-links between real files
     for src, raw in raw_texts.items():
@@ -375,6 +413,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     padding:8px 12px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(6px)}
   #ctrl button:hover{border-color:var(--accent);color:#fff}
   #ctrl button.on{border-color:var(--accent);color:var(--accent)}
+  #depthbox{display:flex;align-items:center;gap:9px;background:rgba(20,25,38,.92);border:1px solid var(--line);
+    border-radius:8px;padding:7px 12px;backdrop-filter:blur(6px);font-size:12.5px;color:var(--muted)}
+  #depthbox input[type=range]{width:118px;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+  #depthbox .dv{color:var(--accent);min-width:24px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
   #tip{position:absolute;pointer-events:none;z-index:9;background:rgba(8,11,18,.96);border:1px solid var(--line);
     border-radius:8px;padding:7px 10px;font-size:12px;max-width:280px;display:none;line-height:1.35;box-shadow:0 6px 22px rgba(0,0,0,.5)}
   #tip .tt{font-weight:600}
@@ -459,7 +501,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="elg"><i style="border-color:#ffd166"></i> loaded at launch &nbsp; <i style="border-color:#8aa0c8;border-top-style:dotted"></i> reference</div>
   </div>
   <div id="ctrl">
-    <button id="btnLaunch">Launch only</button>
+    <div id="depthbox"><span class="dl">Context depth</span><input id="depth" type="range" min="0" step="1"/><span id="depthval" class="dv"></span></div>
     <button id="btnLabels">Labels: auto</button>
     <button id="btnFreeze">Freeze</button>
     <button id="btnReset">Reset view</button>
@@ -534,6 +576,20 @@ edges.forEach(e=>{ adj.get(e.source.id).out.push(e.target); adj.get(e.target.id)
 nodes.forEach(n=>{ n.deg=adj.get(n.id).out.length+adj.get(n.id).in.length;
   n.r=n.is_root?14+Math.sqrt(n.deg)*1.6:4.2+Math.sqrt(n.deg)*2.6; });
 
+// context depth = hop-distance from the launch-loaded core (anchors + full/meta/config nodes).
+// depth 0 = only what's injected at agent start; each step = one reference hop outward.
+let DISTMAX=0, SLIDERMAX=0, depthVal=0;
+{ const seed=nodes.filter(n=>n.is_root||n.load==="full"||n.load==="meta"||n.load==="config");
+  nodes.forEach(n=>n.dist=Infinity);
+  let fr=seed.slice(); seed.forEach(n=>n.dist=0);
+  while(fr.length){ const nx=[]; for(const n of fr){ for(const id of adj.get(n.id).nbr){ const m=byId.get(id);
+    if(m.dist>n.dist+1){ m.dist=n.dist+1; nx.push(m); } } } fr=nx; }
+  const fin=nodes.filter(n=>isFinite(n.dist)).map(n=>n.dist);
+  DISTMAX=fin.length?Math.max.apply(null,fin):0;
+  const hasU=nodes.some(n=>!isFinite(n.dist));
+  nodes.forEach(n=>{ if(!isFinite(n.dist)) n.dist=DISTMAX+1; });   // unreachable: only shown at the top notch
+  SLIDERMAX=hasU?DISTMAX+1:DISTMAX; depthVal=SLIDERMAX; }
+
 // in-doc link resolution
 const slugIndex=new Map(), baseIndex=new Map();
 nodes.forEach(n=>{ if(!slugIndex.has(n.slug))slugIndex.set(n.slug,n.id);
@@ -584,9 +640,9 @@ nodes.forEach(n=>{ const c=centers[n.scope]||{x:0,y:0};
   else { const jr=radOf(n.scope); n.x=c.x+(Math.random()-0.5)*jr*1.6; n.y=c.y+(Math.random()-0.5)*jr*1.6; n.fx=null; n.fy=null; }
   n.vx=0; n.vy=0; });
 
-const hidden=new Set(), hiddenScope=new Set(); let launchOnly=false;
-function visible(n){ if(hidden.has(n.group))return false; if(hiddenScope.has(n.scope))return false;
-  if(launchOnly && n.load==="lazy")return false; return true; }
+const hidden=new Set(), hiddenScope=new Set();
+function visible(n){ if(n.dist>depthVal)return false;
+  if(hidden.has(n.group))return false; if(hiddenScope.has(n.scope))return false; return true; }
 let alpha=1,frozen=false;
 const REPULSE=4600,SPRING=0.012,LINKLEN=92,GRAV=0.038,DAMP=0.86;
 function tick(){
@@ -860,9 +916,15 @@ const btnFreeze=$("btnFreeze");
 btnFreeze.onclick=()=>{frozen=!frozen;btnFreeze.textContent=frozen?"Resume":"Freeze";btnFreeze.classList.toggle("on",frozen);if(!frozen)reheat(0.4);};
 const btnLabels=$("btnLabels");
 btnLabels.onclick=()=>{labelMode=labelMode==="auto"?"all":labelMode==="all"?"none":"auto";btnLabels.textContent="Labels: "+labelMode;};
-const btnLaunch=$("btnLaunch");
-btnLaunch.onclick=()=>{launchOnly=!launchOnly;btnLaunch.classList.toggle("on",launchOnly);
-  btnLaunch.textContent=launchOnly?"Show all":"Launch only";settle();fitView();reheat(0.4);};
+const depthEl=$("depth"), depthValEl=$("depthval");
+depthEl.max=SLIDERMAX; depthEl.value=depthVal;
+function setDepthUI(){ const atAll=depthVal>=SLIDERMAX; depthValEl.textContent=atAll?"all":(""+depthVal);
+  const shown=nodes.filter(n=>n.dist<=depthVal&&!n.is_root).length;
+  $("depthbox").title="depth "+(atAll?"all":depthVal)+" — "+shown+" files in view  ·  "+
+    "0 = only what loads at agent start; each step = one reference hop outward"; }
+depthEl.addEventListener("input",()=>{ depthVal=+depthEl.value; setDepthUI(); reheat(0.6); });
+depthEl.addEventListener("change",()=>{ settle(); fitView(); });
+setDepthUI();
 $("btnReset").onclick=()=>{select(null);settle();fitView();};
 searchEl.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();
   if(query){const h=nodes.filter(matchQ);if(h.length===1){view.x=h[0].x;view.y=h[0].y;}}});

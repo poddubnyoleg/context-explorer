@@ -46,13 +46,24 @@ Then open the generated `context-graph.html` in any browser (works via `file://`
 
 - **Load edges** (solid gold) — what a level injects into context *at launch*. These connect each
   level's anchor to its CLAUDE.md/AGENTS.md (full content), skills & subagents (name + description),
-  MCP servers and settings (config).
+  MCP servers and settings (config), and follow `@path` imports recursively (Claude Code expands
+  those into the prompt at startup too).
 - **Reference edges** (faint, dotted) — textual cross-links between files: markdown links,
   `[[wikilinks]]`, and inline path mentions.
 
 Each node carries a badge telling you whether it's loaded **at launch** (full / description-only /
-config) or **on demand** (grep / recall). Toggle **Launch only** to see the pure startup context;
-toggle a level off to isolate the others.
+config) or **on demand** (grep / recall).
+
+**Context depth** (the slider, bottom-right) is the main lens. It's hop-distance from the
+launch-loaded core:
+
+- **0** — *only* what's injected when the agent starts: the level anchors plus CLAUDE.md/AGENTS.md,
+  skills, subagents, MCP, settings, and any `@imports`. Nothing the agent would have to go fetch.
+- **1, 2, …** — adds everything reachable in N reference hops outward (e.g. the findings that
+  `MEMORY.md` indexes appear at depth 1).
+- **all** — the complete graph, including files unreachable from the launch core.
+
+Toggle a level off in the legend to isolate the others.
 
 **Click any node** to read its rendered markdown (or, for `.json` configs, the redacted contents).
 You can edit in the panel; edits persist to your browser's local storage and can be downloaded —
