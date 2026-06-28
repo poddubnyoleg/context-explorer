@@ -144,7 +144,8 @@ def discover(folder, include_global=True):
         truncated = len(shown) > CONTENT_CAP
         content = shown[:CONTENT_CAP] if truncated else shown
         stem = re.sub(r"\.(md|txt|csv|json)$", "", b)
-        slug = disp.split("/")[2] if (disp.startswith(".claude/skills/") or "/skills/" in disp) and b == "SKILL.md" else stem
+        # skills are named by their containing directory, not the literal "SKILL" stem
+        slug = os.path.basename(os.path.dirname(disp)) if b == "SKILL.md" else stem
         title = fm.get("name") or first_heading(body) or (b if is_json else slug)
         desc = fm.get("description") or ""
         if not desc:
@@ -166,7 +167,8 @@ def discover(folder, include_global=True):
         add_alias(nid, nid); add_alias(slug, nid)
         if fm.get("name"):
             add_alias(fm["name"], nid)
-        add_alias(b, nid)
+        if b not in ("SKILL.md", "settings.json", "settings.local.json", ".mcp.json"):
+            add_alias(b, nid)  # basenames shared across levels would mis-resolve
         if "/findings/" in disp:
             add_alias("findings/" + b, nid)
         return nid
@@ -254,6 +256,9 @@ def build(folder, include_global=True):
             return alias[ref]
         if ref in nodes:
             return ref
+        cand = os.path.normpath(os.path.join(os.path.dirname(src_id), ref)).replace(os.sep, "/")
+        if cand in nodes:                      # resolve relative to the linking file before basename fallback
+            return cand
         b = os.path.basename(ref)
         if b in alias:
             return alias[b]
@@ -263,8 +268,9 @@ def build(folder, include_global=True):
         return None
 
     edges = {}  # (s,d,kind) -> weight
+    allids = set(nodes) | set(roots)
     def add_edge(s, d, kind):
-        if s != d and s in {**nodes, **roots} and d in {**nodes, **roots}:
+        if s != d and s in allids and d in allids:
             k = (s, d, kind)
             edges[k] = edges.get(k, 0) + 1
 
@@ -286,15 +292,14 @@ def build(folder, include_global=True):
         r["content"] = root_summary(r, nodes, P)
 
     all_nodes = list(nodes.values()) + list(roots.values())
-    nid_set = {n["id"] for n in all_nodes}
+    by = {n["id"]: n for n in all_nodes}
     for n in all_nodes:
         n["deg_in"] = n["deg_out"] = 0
     edge_list = []
     for (s, d, kind), w in edges.items():
-        if s in nid_set and d in nid_set:
+        if s in by and d in by:
             edge_list.append({"source": s, "target": d, "w": w, "kind": kind})
-            nxt = next(x for x in all_nodes if x["id"] == s); nxt["deg_out"] += 1
-            nxt2 = next(x for x in all_nodes if x["id"] == d); nxt2["deg_in"] += 1
+            by[s]["deg_out"] += 1; by[d]["deg_in"] += 1
 
     return {"nodes": all_nodes, "edges": edge_list, "scopes": scopes,
             "project": os.path.basename(P.rstrip("/")) or P}
@@ -489,7 +494,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <script>
 const DATA = %%DATA%%;
 const GENERATED = "%%DATE%%";
-const LS = "ccgraph:edit:";
+const LS = "ccgraph:edit:"+(DATA.project||"_")+":";   // namespace edits per project (file:// can share storage)
 
 const GROUPS = {
   "session":{label:"Context level (anchor)",color:"#ffffff"},
@@ -724,9 +729,12 @@ function escAttr(s){return escMd(s).replace(/"/g,"&quot;");}
 function inlineMd(t){
   t=escMd(t);
   t=t.replace(/`([^`]+)`/g,(m,c)=>'<code>'+c+'</code>');
-  t=t.replace(/!?\[([^\]]+)\]\(([^)\s]+)\)/g,(m,txt,url)=>
-     /\.(md|txt|csv)$/.test(url)?'<a class="xref" data-ref="'+escAttr(url)+'">'+txt+'</a>'
-       :'<a href="'+escAttr(url)+'" target="_blank" rel="noopener">'+txt+'</a>');
+  t=t.replace(/!?\[([^\]]+)\]\(([^)\s]+)\)/g,(m,txt,url)=>{
+     if(/\.(md|txt|csv)$/.test(url)) return '<a class="xref" data-ref="'+escAttr(url)+'">'+txt+'</a>';
+     // block any scheme that isn't http(s)/mailto (javascript:, data:, file:, …) — files may be untrusted
+     const unsafe=/^[a-z][a-z0-9+.\-]*:/i.test(url)&&!/^(https?:|mailto:)/i.test(url);
+     return unsafe ? '<span>'+txt+'</span>'
+                   : '<a href="'+escAttr(url)+'" target="_blank" rel="noopener noreferrer">'+txt+'</a>'; });
   t=t.replace(/\[\[([^\]\|]+)(?:\|([^\]]+))?\]\]/g,(m,slug,lbl)=>
      '<a class="wref" data-slug="'+escAttr(slug.trim())+'">'+escMd((lbl||slug).trim())+'</a>');
   t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
@@ -915,6 +923,10 @@ def main():
     n_load = sum(1 for n in data["nodes"] if n.get("load") not in ("lazy", "root"))
     print(f"wrote {out}  ({len(data['nodes'])} nodes, {len(data['edges'])} edges, "
           f"{n_load} loaded at launch, levels: {', '.join(data['scopes'])})", file=sys.stderr)
+    scope_note = "incl. user-global ~/.claude and auto-memory (use --no-global to limit to the project)" \
+        if not args.no_global else "project files only"
+    print(f"note: this HTML embeds the text of every file it graphs ({scope_note}). "
+          f"Treat it as sensitive — don't commit it.", file=sys.stderr)
     if args.open:
         webbrowser.open("file://" + os.path.abspath(out))
 
